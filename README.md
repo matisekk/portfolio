@@ -1,32 +1,44 @@
-# React + TypeScript + Vite
+# Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Personal developer portfolio of Mateusz Przewoźnik: a single-page site with a visual identity inspired by computer vision.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Full-height sections with snap scrolling and smooth navigation
+- "Tracking frame" that follows the active item, inspired by object tracking
+- Interactive canvas visual: drag to reveal the image
+- Dark and light mode with four accent themes
+- Synthesized UI sounds (Web Audio API), can be turned off
+- Reduced motion support
 
-## React Compiler
+## Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+React 19, TypeScript, Vite, Tailwind CSS 4, Motion, Lucide. Linting and formatting with oxlint and oxfmt.
 
-## Expanding the Oxlint configuration
+## Getting started
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+Requires Node.js 22+ and pnpm.
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+pnpm install
+pnpm dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+| Command          | Description                  |
+| ---------------- | ---------------------------- |
+| `pnpm build`     | Typecheck and build          |
+| `pnpm preview`   | Preview the production build |
+| `pnpm lint`      | Lint                         |
+| `pnpm format`    | Format                       |
+| `pnpm typecheck` | Typecheck                    |
+
+## Structure
+
+```
+src/
+  components/   sections and UI pieces
+  constants/    content: projects, contact, navigation, themes
+  hooks/        themes, sounds, navigation
+  styles/       global CSS and theme variables
+  utils/        helpers
+```

@@ -1,7 +1,7 @@
 /* GREEN / GROVE */
 
 .theme-green {
-  --accent: #8fcba4;
+  --accent: #2f7d4e;
   --accent-strong: #2f7d4e;
   --accent-soft: rgb(143 203 164 / 12%);
 }
@@ -26,7 +26,7 @@
 /* TEAL / TIDE */
 
 .theme-teal {
-  --accent: #7ccbc3;
+  --accent: #237a74;
   --accent-strong: #237a74;
   --accent-soft: rgb(124 203 195 / 12%);
 }
@@ -51,7 +51,7 @@
 /* ORANGE / FLOW */
 
 .theme-orange {
-  --accent: #e58b6e;
+  --accent: #a84728;
   --accent-strong: #a84728;
   --accent-soft: rgb(229 139 110 / 12%);
 }
@@ -76,7 +76,7 @@
 /* BLUE / FROST */
 
 .theme-blue {
-  --accent: #8fb4e8;
+  --accent: #3c6fae;
   --accent-strong: #3c6fae;
   --accent-soft: rgb(143 180 232 / 12%);
 }

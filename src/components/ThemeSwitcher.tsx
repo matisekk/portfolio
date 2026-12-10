@@ -1,5 +1,6 @@
+import classNames from "classnames";
 import { motion } from "motion/react";
-import { type MouseEvent, useEffect, useRef, useState } from "react";
+import { type CSSProperties, type MouseEvent, useEffect, useRef, useState } from "react";
 
 import { themes, type AccentTheme } from "../constants/themes";
 
@@ -145,16 +146,13 @@ const ThemeSwitcher = ({ value, onChange }: ThemeSwitcherProps) => {
               />
 
               <span
-                className={`text-sm tracking-wide transition-colors duration-200 ${
-                  isActive ? "" : "text-(--muted) group-hover:text-(--foreground)"
-                }`}
-                style={
+                className={classNames(
+                  "text-sm tracking-wide transition-colors duration-200",
                   isActive
-                    ? {
-                        color: theme.color,
-                      }
-                    : undefined
-                }
+                    ? "text-(--accent) md:text-(--theme-color)"
+                    : "text-(--muted) group-hover:text-(--foreground)",
+                )}
+                style={{ "--theme-color": theme.color } as CSSProperties}
               >
                 {theme.name}
               </span>
