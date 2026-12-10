@@ -1,13 +1,8 @@
 import classNames from "classnames";
 
+import { NAV_ITEMS } from "../constants/navigation";
 import { useActiveSection } from "../hooks/useActiveSection";
 import { useSmoothSectionNavigation } from "../hooks/useSmoothSectionNavigation";
-
-const navItems = [
-  { label: "about", href: "#about" },
-  { label: "projects", href: "#projects" },
-  { label: "contact", href: "#contact" },
-];
 
 const NavBar = () => {
   const activeSection = useActiveSection();
@@ -15,21 +10,19 @@ const NavBar = () => {
 
   return (
     <nav className="absolute left-1/2 z-10 hidden h-full -translate-x-1/2 items-center gap-8 sm:flex">
-      {navItems.map(({ label, href }) => {
-        const sectionId = href.replace("#", "");
-
-        const isActive = sectionId === activeSection;
+      {NAV_ITEMS.map(({ id, label }) => {
+        const isActive = id === activeSection;
 
         return (
           <a
             data-sound-hover
-            key={href}
-            href={href}
+            key={id}
+            href={`#${id}`}
             className={classNames(
               "relative flex h-full items-center text-sm transition-colors",
               isActive ? "text-(--foreground)" : "text-(--muted) hover:text-(--foreground)",
             )}
-            onClick={(event) => navigateToSection(event, sectionId)}
+            onClick={(event) => navigateToSection(event, id)}
           >
             {label}
 

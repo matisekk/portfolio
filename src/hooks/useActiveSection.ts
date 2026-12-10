@@ -1,14 +1,14 @@
 import { useEffect, useState } from "react";
 
-const sectionIds = ["about", "projects", "contact"];
+import { SECTION_IDS } from "../constants/navigation";
 
 export const useActiveSection = () => {
   const [activeSection, setActiveSection] = useState("about");
 
   useEffect(() => {
-    const sections = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter(Boolean) as HTMLElement[];
+    const sections = SECTION_IDS.map((id) => document.getElementById(id)).filter(
+      Boolean,
+    ) as HTMLElement[];
 
     const observer = new IntersectionObserver(
       (entries) => {

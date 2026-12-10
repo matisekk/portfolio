@@ -4,9 +4,9 @@ import { motion, useReducedMotion } from "motion/react";
 import Typewriter from "./animations/Typewriter";
 
 interface TrackingFrameProps {
-  label: string;
+  label?: string;
   layoutId: string;
-  isLockingOn: boolean;
+  isLockingOn?: boolean;
 }
 
 const LOCK_DELAY = 1.1;
@@ -18,7 +18,7 @@ const CORNERS = [
   "right-0 bottom-0 border-r border-b",
 ];
 
-const TrackingFrame = ({ label, layoutId, isLockingOn }: TrackingFrameProps) => {
+const TrackingFrame = ({ label, layoutId, isLockingOn = false }: TrackingFrameProps) => {
   const reduceMotion = useReducedMotion();
   const transition = reduceMotion
     ? { duration: 0 }
@@ -46,13 +46,19 @@ const TrackingFrame = ({ label, layoutId, isLockingOn }: TrackingFrameProps) => 
           />
         ))}
 
-        <motion.span
-          layout
-          transition={transition}
-          className="absolute -top-2 right-6 font-mono text-[10px] tracking-[0.18em] text-(--accent)"
-        >
-          {isLockingOn ? <Typewriter text={label} delay={LOCK_DELAY + 0.4} speed={0.05} /> : label}
-        </motion.span>
+        {label && (
+          <motion.span
+            layout
+            transition={transition}
+            className="absolute -top-2 right-6 font-mono text-[10px] tracking-[0.18em] text-(--accent)"
+          >
+            {isLockingOn ? (
+              <Typewriter text={label} delay={LOCK_DELAY + 0.4} speed={0.05} />
+            ) : (
+              label
+            )}
+          </motion.span>
+        )}
       </motion.span>
     </motion.span>
   );
