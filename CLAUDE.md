@@ -37,7 +37,3 @@ Before finishing a change, run `pnpm lint`, `pnpm format:check` and `pnpm typech
 - Minimalist single-page site, subtle backgrounds, unobtrusive navigation on the right side.
 - Own identity inspired by computer vision (YOLO / DeepSORT, clean/grid/vision background modes). Avoid a generic Vercel-like look and don't copy distinctive features of other sites.
 - The About section is about personality, not a repeat of the skills list.
-
-## Notes
-
-- `README.md` is still the default Vite template; update it when the project gets closer to deployment.
