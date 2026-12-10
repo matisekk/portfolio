@@ -7,7 +7,7 @@ import Typewriter from "../animations/Typewriter";
 
 import AboutSidePanel from "./AboutSidePanel";
 
-const stack = ["React", "TypeScript", "Next.js", "Node.js", "Python", "Playwright"];
+const stack = ["React.js", "TypeScript", "Next.js", "Node.js", "Python", "Playwright"];
 
 const About = () => {
   return (

@@ -8,6 +8,7 @@ interface FadeInProps extends PropsWithChildren {
   x?: number;
   y?: number;
   duration?: number;
+  isVisible?: boolean;
 }
 
 const FadeIn = ({
@@ -17,6 +18,7 @@ const FadeIn = ({
   x = 0,
   y = 8,
   duration = 0.45,
+  isVisible = true,
 }: FadeInProps) => {
   const reduceMotion = useReducedMotion();
 
@@ -35,11 +37,15 @@ const FadeIn = ({
               y,
             }
       }
-      animate={{
-        opacity: 1,
-        x: 0,
-        y: 0,
-      }}
+      animate={
+        isVisible || reduceMotion
+          ? {
+              opacity: 1,
+              x: 0,
+              y: 0,
+            }
+          : undefined
+      }
       transition={{
         duration,
         delay: reduceMotion ? 0 : delay,

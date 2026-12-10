@@ -1,4 +1,5 @@
 import About from "./About/About";
+import Projects from "./Projects/Projects";
 
 const PageSections = () => {
   return (
@@ -10,8 +11,8 @@ const PageSections = () => {
         <About />
       </section>
 
-      <section id="projects" className="flex h-full snap-start snap-always items-center">
-        Projects
+      <section id="projects" className="h-full snap-start snap-always">
+        <Projects />
       </section>
 
       <section id="contact" className="flex h-full snap-start snap-always items-center">
