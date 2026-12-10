@@ -1042,9 +1042,7 @@ const ThemeVisual = ({ image, color }: ThemeVisualProps) => {
       />
 
       {!hasInteracted && canvasReady && (
-        <div
-          className="pointer-events-none absolute right-6 bottom-6 text-xs tracking-widest text-white/40"
-        >
+        <div className="pointer-events-none absolute right-6 bottom-6 text-xs tracking-widest text-white/40">
           drag to reveal
         </div>
       )}
