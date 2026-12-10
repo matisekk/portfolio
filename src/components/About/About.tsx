@@ -1,5 +1,6 @@
 import { ArrowUpRight, Download } from "lucide-react";
 
+import { CV_PATH } from "../../constants/contact";
 import AnimatedDivider from "../animations/AnimatedDivider";
 import AnimatedStack from "../animations/AnimatedStack";
 import FadeIn from "../animations/FadeIn";
@@ -50,7 +51,7 @@ const About = () => {
           {/* ACTIONS */}
           <FadeIn delay={5.8} className="mt-8 flex flex-wrap items-center gap-6">
             <a
-              href="/cv/mateusz-przewoznik-cv.pdf"
+              href={CV_PATH}
               download
               data-sound-hover
               className="group flex items-center gap-2.5 rounded-md bg-(--accent) px-4 py-2.5 text-sm font-medium text-(--accent-foreground) transition-[opacity,transform] duration-200 hover:-translate-y-0.5 hover:opacity-90 active:translate-y-0"

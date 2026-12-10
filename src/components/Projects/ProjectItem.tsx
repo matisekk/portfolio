@@ -2,8 +2,7 @@ import classNames from "classnames";
 
 import type { Project } from "../../constants/projects";
 import FadeIn from "../animations/FadeIn";
-
-import TrackingFrame from "./TrackingFrame";
+import TrackingFrame from "../TrackingFrame";
 
 interface ProjectItemProps {
   project: Project;
@@ -56,7 +55,9 @@ const ProjectItem = ({
         </div>
       </FadeIn>
 
-      {isActive && isVisible && <TrackingFrame label={trackLabel} isLockingOn={isLockingOn} />}
+      {isActive && isVisible && (
+        <TrackingFrame label={trackLabel} layoutId="project-frame" isLockingOn={isLockingOn} />
+      )}
     </li>
   );
 };

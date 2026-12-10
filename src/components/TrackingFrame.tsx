@@ -1,10 +1,11 @@
 import classNames from "classnames";
 import { motion, useReducedMotion } from "motion/react";
 
-import Typewriter from "../animations/Typewriter";
+import Typewriter from "./animations/Typewriter";
 
 interface TrackingFrameProps {
   label: string;
+  layoutId: string;
   isLockingOn: boolean;
 }
 
@@ -17,7 +18,7 @@ const CORNERS = [
   "right-0 bottom-0 border-r border-b",
 ];
 
-const TrackingFrame = ({ label, isLockingOn }: TrackingFrameProps) => {
+const TrackingFrame = ({ label, layoutId, isLockingOn }: TrackingFrameProps) => {
   const reduceMotion = useReducedMotion();
   const transition = reduceMotion
     ? { duration: 0 }
@@ -26,7 +27,7 @@ const TrackingFrame = ({ label, isLockingOn }: TrackingFrameProps) => {
   return (
     <motion.span
       aria-hidden="true"
-      layoutId="tracking-frame"
+      layoutId={layoutId}
       transition={transition}
       className="pointer-events-none absolute inset-0"
     >
