@@ -1,3 +1,5 @@
+import classNames from "classnames";
+
 import { themes } from "../constants/themes";
 import Divider from "./Divider";
 import ThemeSwitcher from "./ThemeSwitcher";
@@ -24,9 +26,10 @@ const ThemeBackground = ({ accentTheme, onThemeChange }: ThemeBackgroundProps) =
             alt=""
             draggable={false}
             decoding="async"
-            className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ease-in-out ${
-              accentTheme === key ? "scale-100 opacity-20" : "scale-[1.02] opacity-0"
-            }`}
+            className={classNames(
+              "absolute inset-0 h-full w-full object-cover",
+              accentTheme === key ? "opacity-20" : "opacity-0",
+            )}
           />
         ))}
       </div>

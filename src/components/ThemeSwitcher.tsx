@@ -6,6 +6,7 @@ import { themes, type AccentTheme } from "../constants/themes";
 import { useIsDesktop } from "../hooks/useIsDesktop";
 
 import { animateAccentTransition } from "../utils/animateAccentTransition";
+import { crossfade } from "../utils/crossfade";
 
 interface ThemeSwitcherProps {
   value: AccentTheme;
@@ -36,36 +37,37 @@ const ThemeSwitcher = ({ value, onChange }: ThemeSwitcherProps) => {
       return;
     }
 
-    const selectedTheme = themes[theme];
+    const applyChange = () => {
+      /*
+       * Keep your existing animated ordering.
+       */
+      setThemeOrder((current) => {
+        const next = [...current];
+
+        const activeIndex = next.indexOf(value);
+
+        const selectedIndex = next.indexOf(theme);
+
+        [next[activeIndex], next[selectedIndex]] = [next[selectedIndex], next[activeIndex]];
+
+        return next;
+      });
+
+      onChange(theme);
+    };
+
+    if (!isDesktop) {
+      crossfade(applyChange);
+      return;
+    }
 
     /*
      * Color wash starts exactly where
      * the user clicked.
      */
-    animateAccentTransition(event.clientX, event.clientY, selectedTheme.color);
+    animateAccentTransition(event.clientX, event.clientY, themes[theme].color);
 
-    /*
-     * Keep your existing animated ordering.
-     */
-    setThemeOrder((current) => {
-      const next = [...current];
-
-      const activeIndex = next.indexOf(value);
-
-      const selectedIndex = next.indexOf(theme);
-
-      [next[activeIndex], next[selectedIndex]] = [next[selectedIndex], next[activeIndex]];
-
-      return next;
-    });
-
-    /*
-     * Actual theme switch.
-     *
-     * CSS variables + ThemeVisual transition
-     * happen together with the color wash.
-     */
-    onChange(theme);
+    applyChange();
   };
 
   useEffect(() => {

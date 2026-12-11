@@ -2,7 +2,9 @@ import { type MouseEvent, useCallback, useEffect, useState } from "react";
 
 import { flushSync } from "react-dom";
 
+import { crossfade } from "../utils/crossfade";
 import { playUiSound } from "../utils/uiSounds";
+import { useIsDesktop } from "./useIsDesktop";
 
 type Theme = "light" | "dark";
 
@@ -21,6 +23,7 @@ const getInitialTheme = (): Theme => {
 
 export const useTheme = () => {
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
+  const isDesktop = useIsDesktop();
 
   const applyTheme = useCallback((nextTheme: Theme) => {
     document.documentElement.classList.toggle("dark", nextTheme === "dark");
@@ -36,6 +39,14 @@ export const useTheme = () => {
     const nextTheme: Theme = theme === "dark" ? "light" : "dark";
 
     void playUiSound(nextTheme === "dark" ? "theme-dark" : "theme-light");
+
+    if (!isDesktop) {
+      crossfade(() => {
+        setTheme(nextTheme);
+        applyTheme(nextTheme);
+      });
+      return;
+    }
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
