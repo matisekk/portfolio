@@ -23,11 +23,12 @@ const Typewriter = ({
 
   return (
     <span className={className}>
-      <span aria-label={text}>
+      <span className="sr-only">{text}</span>
+
+      <span aria-hidden="true">
         {text.split("").map((character, index) => (
           <motion.span
             key={`${character}-${index}`}
-            aria-hidden="true"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{
