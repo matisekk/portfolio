@@ -1,6 +1,6 @@
 # portfolio
 
-Personal developer portfolio of Mateusz Przewoźnik (target domain: mateuszprzewoznik.dev). Not deployed yet.
+Personal developer portfolio of Mateusz Przewoźnik. Live at https://mateuszprzewoznik.vercel.app (Vercel, auto-deploy on push to `main`).
 
 ## Stack
 
