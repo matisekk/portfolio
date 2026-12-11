@@ -6,7 +6,7 @@ const PageSections = () => {
   return (
     <main
       data-scroll-container
-      className="fixed top-16 right-0 bottom-0 left-0 z-10 snap-y snap-mandatory overflow-y-auto overscroll-contain md:left-[40%]"
+      className="fixed top-16 right-0 bottom-16 left-0 z-10 snap-y snap-mandatory overflow-y-auto overscroll-contain md:bottom-0 md:left-[40%]"
     >
       <section id="about" className="h-full snap-start snap-always">
         <About />

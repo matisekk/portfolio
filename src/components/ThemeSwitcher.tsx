@@ -1,8 +1,9 @@
 import classNames from "classnames";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { type CSSProperties, type MouseEvent, useEffect, useRef, useState } from "react";
 
 import { themes, type AccentTheme } from "../constants/themes";
+import { useIsDesktop } from "../hooks/useIsDesktop";
 
 import { animateAccentTransition } from "../utils/animateAccentTransition";
 
@@ -20,6 +21,9 @@ const ThemeSwitcher = ({ value, onChange }: ThemeSwitcherProps) => {
   const [isOpen, setIsOpen] = useState(false);
 
   const switcherRef = useRef<HTMLDivElement>(null);
+
+  const isDesktop = useIsDesktop();
+  const shouldReduceMotion = useReducedMotion();
 
   const [themeOrder, setThemeOrder] = useState<AccentTheme[]>(() => {
     const keys = Object.keys(themes) as AccentTheme[];
@@ -85,9 +89,9 @@ const ThemeSwitcher = ({ value, onChange }: ThemeSwitcherProps) => {
   return (
     <div
       ref={switcherRef}
-      onMouseEnter={() => setIsOpen(true)}
-      onMouseLeave={() => setIsOpen(false)}
-      className="fixed bottom-8 left-8 z-50 flex flex-col"
+      onPointerEnter={(event) => event.pointerType === "mouse" && setIsOpen(true)}
+      onPointerLeave={(event) => event.pointerType === "mouse" && setIsOpen(false)}
+      className="fixed bottom-3 left-6 z-50 flex flex-row-reverse md:bottom-8 md:left-8 md:flex-col"
     >
       {themeOrder.map((themeKey) => {
         const theme = themes[themeKey];
@@ -102,13 +106,17 @@ const ThemeSwitcher = ({ value, onChange }: ThemeSwitcherProps) => {
             initial={false}
             layout="position"
             animate={{
-              height: isVisible ? 40 : 0,
+              height: !isDesktop || isVisible ? 40 : 0,
 
-              marginBottom: !isActive && isOpen ? 8 : 0,
+              width: isDesktop || isVisible ? "auto" : 0,
+
+              marginBottom: isDesktop && !isActive && isOpen ? 8 : 0,
+
+              marginLeft: !isDesktop && !isActive && isOpen ? 8 : 0,
 
               opacity: isVisible ? 1 : 0,
             }}
-            transition={transition}
+            transition={shouldReduceMotion ? { duration: 0 } : transition}
             className="overflow-hidden pr-2"
             style={{
               pointerEvents: isVisible ? "auto" : "none",
@@ -126,9 +134,7 @@ const ThemeSwitcher = ({ value, onChange }: ThemeSwitcherProps) => {
 
                 handleThemeChange(themeKey, event);
               }}
-              whileHover={{
-                x: 4,
-              }}
+              whileHover={shouldReduceMotion ? undefined : { x: 4 }}
               transition={{
                 duration: 0.2,
               }}

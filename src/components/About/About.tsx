@@ -16,12 +16,12 @@ const About = () => {
       <div className="grid w-full max-w-5xl grid-cols-1 gap-12 xl:grid-cols-[minmax(0,1fr)_220px] xl:gap-16">
         {/* MAIN CONTENT */}
         <div className="min-w-0">
-          <p className="font-typewriter mb-5 text-[25px] font-medium tracking-[0.12em] text-(--accent)">
+          <p className="font-typewriter mb-3 text-[25px] font-medium tracking-[0.12em] text-(--accent) md:mb-5">
             <Typewriter text="Hello - I'm Mateusz" delay={0.2} speed={0.055} cursor />
           </p>
 
           {/* DESCRIPTION */}
-          <div className="mt-7 max-w-2xl space-y-3 text-base leading-7 text-(--muted) xl:text-lg">
+          <div className="mt-4 max-w-2xl space-y-3 text-base leading-6 text-(--muted) md:mt-7 md:leading-7 xl:text-lg">
             <p className="text-(--foreground-secondary)">
               <Typewriter
                 text="I enjoy building digital products that feel clear, thoughtful and easy to use."
@@ -49,7 +49,7 @@ const About = () => {
           </p>
 
           {/* ACTIONS */}
-          <FadeIn delay={5.8} className="mt-8 flex flex-wrap items-center gap-6">
+          <FadeIn delay={5.8} className="mt-5 flex flex-wrap items-center gap-6 md:mt-8">
             <a
               href={CV_PATH}
               download
@@ -78,7 +78,10 @@ const About = () => {
             </a>
           </FadeIn>
 
-          <AnimatedDivider delay={6.1} className="my-9 h-px w-full max-w-xl bg-(--border)" />
+          <AnimatedDivider
+            delay={6.1}
+            className="my-5 h-px w-full max-w-xl bg-(--border) md:my-9"
+          />
 
           {/* STACK */}
           <FadeIn delay={6.35}>
