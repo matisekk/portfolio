@@ -16,13 +16,7 @@ type ViewTransitionDocument = Document & {
 };
 
 const getInitialTheme = (): Theme => {
-  const savedTheme = localStorage.getItem("theme") as Theme | null;
-
-  if (savedTheme) {
-    return savedTheme;
-  }
-
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  return localStorage.getItem("theme") === "light" ? "light" : "dark";
 };
 
 export const useTheme = () => {
