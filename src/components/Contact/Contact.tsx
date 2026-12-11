@@ -38,7 +38,7 @@ const Contact = () => {
             duration={0.8}
             y={24}
             isVisible={isInView}
-            className="flex flex-wrap items-center justify-between gap-4 p-5"
+            className="flex flex-wrap items-center justify-center gap-4 p-5 md:justify-between"
           >
             <a
               data-sound-hover
