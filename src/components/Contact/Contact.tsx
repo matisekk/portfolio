@@ -48,7 +48,9 @@ const Contact = () => {
               {EMAIL}
             </a>
 
-            <CopyButton value={EMAIL} />
+            <div className="flex w-full justify-center md:w-auto">
+              <CopyButton value={EMAIL} />
+            </div>
           </FadeIn>
 
           {isInView && <TrackingFrame label="TRACK 03" layoutId="contact-frame" isLockingOn />}
