@@ -40,7 +40,7 @@ const ProjectItem = ({
             {status && <span className="shrink-0 font-mono text-xs text-(--muted)">{status}</span>}
           </div>
 
-          <p className="mt-3 max-w-xl text-sm leading-6 text-(--foreground-secondary)">
+          <p className="mt-3 max-w-3xl text-sm leading-6 text-(--foreground-secondary)">
             {description}
           </p>
 

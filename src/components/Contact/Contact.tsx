@@ -17,7 +17,7 @@ const Contact = () => {
 
   return (
     <div className="flex h-full w-full items-center px-6 md:px-10 xl:px-14 2xl:px-20">
-      <div ref={contentRef} className="w-full max-w-3xl">
+      <div ref={contentRef} className="w-full">
         <FadeIn delay={0.25} isVisible={isInView}>
           <h2 className="mb-6 font-mono text-[12px] font-medium tracking-[0.18em] text-(--accent) uppercase">
             Contact
